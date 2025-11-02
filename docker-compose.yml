@@ -1,0 +1,21 @@
+version: '3'
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    hostname: rabbitmq
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+  publisher:
+    build: ./Publisher
+    depends_on:
+      - rabbitmq
+
+  consumer:
+    build: ./Consumer
+    depends_on:
+      - rabbitmq
